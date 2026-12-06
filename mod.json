@@ -1,0 +1,22 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "fluttershy.menu-background",
+	"name": "Fluttershy Menu Background",
+	"version": "v1.0.0",
+	"developer": "Fluttershy Pack",
+	"description": "Replaces the tinted main menu background with a fixed Fluttershy picture.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.1"
+	},
+	"settings": {
+		"hide-ground": {
+			"type": "bool",
+			"default": true,
+			"name": "Hide Ground",
+			"description": "Hides the tinted ground strip at the bottom of the main menu so the picture shows fully."
+		}
+	}
+}
