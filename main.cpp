@@ -10,20 +10,24 @@ class $modify(FluttershyMenuGameLayer, MenuGameLayer) {
 
 		auto winSize = CCDirector::get()->getWinSize();
 
-		// Geode returns a magenta/black placeholder for missing files instead of null,
-		// so check the file exists (in the active texture pack) before using it.
-		if (!CCFileUtils::sharedFileUtils()->isFileExist("fluttershy-bg.png")) {
-			log::warn("Fluttershy Menu Background: fluttershy-bg.png not found - is the Fluttershy texture pack (v1.2.1) active?");
+		// The picture lives in this mod's config folder: geode/config/fluttershy.menu-background/background.png
+		auto imagePath = Mod::get()->getConfigDir() / "background.png";
+		if (!std::filesystem::exists(imagePath)) {
+			log::warn("Fluttershy Menu Background: put your picture here: {}", imagePath.string());
 			return true; // leave the vanilla background alone
 		}
 
-		CCSprite* picture = CCSprite::create("fluttershy-bg.png");
+		auto texture = CCTextureCache::get()->addImage(imagePath.string().c_str(), false);
+		if (!texture) {
+			log::warn("Fluttershy Menu Background: could not load {}", imagePath.string());
+			return true;
+		}
+		auto picture = CCSprite::createWithTexture(texture);
 		if (!picture) {
-			log::warn("Fluttershy Menu Background: could not load fluttershy-bg.png");
+			log::warn("Fluttershy Menu Background: could not make a sprite from the picture");
 			return true;
 		}
 
-		// Hide the vanilla tinted background (and optionally the ground).
 		bool hideGround = Mod::get()->getSettingValue<bool>("hide-ground");
 		if (auto bg = this->getChildByID("background")) bg->setVisible(false);
 		for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
