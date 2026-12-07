@@ -12,14 +12,16 @@ class $modify(FluttershyMenuGameLayer, MenuGameLayer) {
 
 		// The picture lives in this mod's config folder: geode/config/fluttershy.menu-background/background.png
 		auto imagePath = Mod::get()->getConfigDir() / "background.png";
-		if (!std::filesystem::exists(imagePath)) {
-			log::warn("Fluttershy Menu Background: put your picture here: {}", imagePath.string());
+		auto pathStr = imagePath.string();
+		if (!imagePath.exists()) {
+			log::warn("Fluttershy Menu Background: put your picture here: {}", pathStr);
 			return true; // leave the vanilla background alone
 		}
 
-		auto texture = CCTextureCache::get()->addImage(imagePath.string().c_str(), false);
+		// true = don't look for -hd/-uhd variants, just load this exact file
+		auto texture = CCTextureCache::sharedTextureCache()->addImage(pathStr.c_str(), true);
 		if (!texture) {
-			log::warn("Fluttershy Menu Background: could not load {}", imagePath.string());
+			log::warn("Fluttershy Menu Background: could not load {}", pathStr);
 			return true;
 		}
 		auto picture = CCSprite::createWithTexture(texture);
