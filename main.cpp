@@ -5,6 +5,21 @@
 using namespace geode::prelude;
 
 class $modify(FluttershyMenuGameLayer, MenuGameLayer) {
+	// Hide the running cube/ship/wave and their trails.
+	void hideMenuIcons() {
+		if (m_playerObject) m_playerObject->setVisible(false);
+		for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
+			if (typeinfo_cast<CCMotionStreak*>(child) || typeinfo_cast<HardStreak*>(child)) {
+				child->setVisible(false);
+			}
+		}
+	}
+
+	void update(float dt) {
+		MenuGameLayer::update(dt);
+		this->hideMenuIcons(); // the game can re-show the player when it resets
+	}
+
 	bool init() {
 		if (!MenuGameLayer::init()) return false;
 
@@ -46,6 +61,8 @@ class $modify(FluttershyMenuGameLayer, MenuGameLayer) {
 		picture->setPosition({ winSize.width / 2.f, winSize.height / 2.f });
 		picture->setID("fluttershy-background"_spr);
 		this->addChild(picture, -1000);
+
+		this->hideMenuIcons();
 		log::info("Fluttershy Menu Background: picture added");
 
 		return true;
